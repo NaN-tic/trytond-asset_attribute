@@ -1,8 +1,8 @@
 #This file is part of Tryton.  The COPYRIGHT file at the top level of
 #this repository contains the full copyright notices and license terms.
 from trytond.model import ModelSQL, ModelView, DictSchemaMixin, fields
-from trytond.pyson import Eval
-from trytond.pool import PoolMeta
+from trytond.pyson import Bool, Eval
+from trytond.pool import Pool, PoolMeta
 
 
 class AssetAttributeSet(ModelSQL, ModelView):
@@ -37,5 +37,19 @@ class Asset(metaclass=PoolMeta):
             ('sets', '=', Eval('attribute_set', -1)),
             ],
         states={
-            'readonly': ~Eval('attribute_set', {}),
+            'editable': Bool(Eval('attribute_set')),
             })
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        Attribute = Pool().get('asset.attribute')
+        negative = clause[1].startswith(('!', 'not '))
+        domain = ['AND' if negative else 'OR',
+            super().search_rec_name(name, clause)]
+        for attribute in Attribute.search([('type_', '=', 'char')]):
+            field = 'attributes.' + attribute.name
+            condition = (field, *clause[1:])
+            if negative:
+                condition = ['OR', (field, '=', None), condition]
+            domain.append(condition)
+        return domain
