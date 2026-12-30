@@ -205,3 +205,15 @@ msgstr "Atributo"
 msgctxt "view:asset.attribute:"
 msgid "Attributes"
 msgstr "Atributos"
+
+msgctxt "model:asset.attribute,string:"
+msgid "Asset Attribute"
+msgstr "Atributo de activo"
+
+msgctxt "model:asset.attribute-asset.attribute-set,string:"
+msgid "Asset Attribute - Asset Attribute - Set"
+msgstr "Conjunto - Atributos de activos"
+
+msgctxt "model:asset.attribute.set,string:"
+msgid "Asset Attribute Set"
+msgstr "Conjunto de atributos de activos"
